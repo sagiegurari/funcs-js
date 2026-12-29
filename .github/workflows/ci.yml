@@ -9,42 +9,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['18.x']
+        node-version: ['20.x', '22.x']
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
     - name: Install node.js
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
+        cache: npm
     - name: Install Dependencies
-      run: npm install
-    - name: Run CI
-      run: npm test
+      run: npm ci
+    - name: Install Chromium
+      run: npx playwright install --with-deps chromium
+    - name: Build and test
+      run: npm run build && npm test
     - name: Run Coverage
       run: npm run coverage
     - name: Coveralls
-      uses: coverallsapp/github-action@master
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        path-to-lcov: './coverage/lcov.info'
-  web-ci:
-    name: Web CI
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-    env:
-      CI_RUN_KARMA: true
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v2
-    - name: Install Chrome
-      uses: browser-actions/setup-chrome@latest
-    - name: Install Dependencies
-      run: npm install
-    - name: Run CI
-      run: npm test
-    - name: Coveralls
+      if: matrix.node-version == '22.x'
       uses: coverallsapp/github-action@master
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
