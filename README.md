@@ -23,7 +23,7 @@
 ## Overview
 The funcs-js provides different utility functions which enable to wrap functions and modify their behavior.
 
-This library requires no external dependencies, and it is supported for both browser and node.js environments.
+This library requires no runtime dependencies and is supported for both browser and Node.js environments. Node.js 20.19+, 22.13+, and 24+ are supported; CI tests Node.js 20 and 22 and runs browser tests in headless Chromium.
 
 <a name="usage"></a>
 ## Usage
