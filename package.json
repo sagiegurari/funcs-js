@@ -1,6 +1,6 @@
 {
   "name": "funcs-js",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Function wrappers for enhanced behavior.",
   "author": {
     "name": "Sagie Gur-Ari",
@@ -29,7 +29,7 @@
     "docs/CHANGELOG.md"
   ],
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": ">=22"
   },
   "directories": {
     "test": "test/spec",
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "chai": "^4.5.0",
+    "chai": "^6.3.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "js-beautify": "^2.0.3",
@@ -58,8 +58,8 @@
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
     "playwright": "^1.66.1",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard": "^40.0.0"
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0"
   },
   "overrides": {
     "glob": "^15.0.20",

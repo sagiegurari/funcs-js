@@ -1,5 +1,6 @@
 'use strict';
 
+const fs = require('node:fs');
 const path = require('node:path');
 const {
     chromium
@@ -18,15 +19,21 @@ async function runBrowserTests() {
         await page.addScriptTag({
             path: require.resolve('mocha/mocha.js')
         });
-        await page.addScriptTag({
-            path: require.resolve('chai/chai.js')
-        });
+        await page.evaluate(async function (source) {
+            const url = URL.createObjectURL(new Blob([source], {
+                type: 'text/javascript'
+            }));
+            try {
+                window.assert = (await import(url)).assert;
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }, fs.readFileSync(require.resolve('chai'), 'utf8'));
         await page.evaluate(function () {
             window.mocha.setup({
                 ui: 'bdd',
                 reporter: 'spec'
             });
-            window.assert = window.chai.assert;
         });
         await page.addScriptTag({
             path: path.join(root, 'funcs.js')
